@@ -905,10 +905,11 @@
 <div id="pantalla-auth" class="oculto">
   <div class="auth-envoltura">
     <div class="marca-hero">
-      <img src="logo.png" alt="Logo MillApp" class="logo-login">
-      <h1 class="marca">MillApp</h1>
-      <p class="subtitulo">Control real de tus gastos, deudas y abonos mensuales.</p>
+      <img src="logo.png" alt="Logo Milap" class="logo-login">
+      <h1 class="marca">Milap</h1>
+      <p class="subtitulo">Controla tus impulsos, compra y gasta con responsabilidad</p>
     </div>
+   
 
     <div class="tarjeta-auth">
       <div class="pestanas">
@@ -1341,7 +1342,14 @@
     }
   });
 
-  document.getElementById('btn-salir').addEventListener('click', () => signOut(auth));
+ document.getElementById('btn-salir').addEventListener('click', () => {
+    formAuth.reset();
+    document.getElementById('campo-nombre').value = '';
+    document.getElementById('campo-contrasena').value = '';
+    document.getElementById('campo-confirmar').value = '';
+    mensajeAuth.textContent = '';
+    signOut(auth);
+  });
 
   const modalRegistro = document.getElementById('modal-registro');
   const catsDeuda = document.getElementById('cats-deuda');
@@ -1350,7 +1358,7 @@
   const inputDescRapido = document.getElementById('rapido-desc');
   const inputFechaRapido = document.getElementById('rapido-fecha');
 
-function abrirModal(tipo) {
+  function abrirModal(tipo) {
     estado.tipoModal = tipo;
     document.getElementById('form-rapido').reset();
     document.getElementById('visor-preview-banco').textContent = 'Monto exacto: $ 0,00';
@@ -1912,6 +1920,10 @@ document.getElementById('form-rapido').addEventListener('submit', async (e) => {
         renderizarMetas(usuario.uid);
       }));
     } else {
+      document.getElementById('campo-nombre').value = '';
+      document.getElementById('campo-contrasena').value = '';
+      document.getElementById('campo-confirmar').value = '';
+      mensajeAuth.textContent = '';      
       pantallaDashboard.classList.add('oculto');
       pantallaAuth.classList.remove('oculto');
     }
